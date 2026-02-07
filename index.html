@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>زر الهروب</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at top, #111, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    button {
+      padding: 18px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      background: crimson;
+      color: white;
+      cursor: pointer;
+      position: absolute;
+      direction: rtl;
+      transition: 0.15s ease;
+      max-width: 80%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="btn">دوسي هنا 😈</button>
+  <audio id="audio" src="https://www.soundjay.com/button/sounds/button-16.mp3"></audio>
+
+  <script>
+    const btn = document.getElementById("btn");
+    const audio = document.getElementById("audio");
+
+    const messages = [
+      "انا هنا يبنتي 😂",
+      "يبنتي هنا في اي 😭",
+      "يبنتي مالك دوسي عدل بقا 😤",
+      "خلاص اخر مرة اهوو 😑"
+    ];
+
+    let attempts = 0;
+    let readyToClick = false;
+
+    function moveBtn(e) {
+      e.preventDefault();
+
+      if (attempts < messages.length) {
+        btn.textContent = messages[attempts];
+        attempts++;
+      }
+
+      if (attempts >= messages.length) readyToClick = true;
+
+      if (!readyToClick) {
+        const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+        btn.style.left = `${x}px`;
+        btn.style.top = `${y}px`;
+      } else {
+        btn.style.left = "50%";
+        btn.style.top = "50%";
+        btn.style.transform = "translate(-50%, -50%)";
+        btn.textContent = "خلاص دوسي 😌";
+      }
+    }
+
+    btn.addEventListener("mouseenter", moveBtn);
+    btn.addEventListener("touchstart", moveBtn);
+
+    btn.addEventListener("click", () => {
+      if (!readyToClick) return;
+
+      btn.textContent = "بحبك والله ❤️";
+      btn.style.background = "#2ecc71";
+      audio.play();
+    });
+  </script>
+
+</body>
+</html>
